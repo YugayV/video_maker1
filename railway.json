@@ -1,0 +1,27 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "Dockerfile"
+  },
+  "deploy": {
+    "numReplicas": 1,
+    "sleepApplication": false,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10,
+    "healthCheckPath": "/",
+    "envVars": {
+      "PORT": {
+        "description": "The port to listen on",
+        "value": "5000"
+      },
+      "FLASK_DEBUG": {
+        "description": "Flask debug mode",
+        "value": "false"
+      }
+    }
+  },
+  "httpOption": {
+    "port": 5000
+  }
+}
